@@ -1,0 +1,137 @@
+This file is solely for my use and for the use of any who wish to understand the code.
+
+
+General and Index Registers
+
+32bit 86x uses 32 bit extended registers over previous uses. They can be split into two 16 bit registers which like previous iterations have a higher and lower part each 8 bits.
+AX BX CX DX are general purpose registers. AH is the higher 8bits of AX and AL is the lower 8bits.
+SI and DI are index registers used as pointers.
+These registers are extended in 32 bit and are called EAX, EBX,ECX,EDX, ESI and EDI
+
+
+Pointer Registers
+
+BP or base pointer is used in branches to hold the previous adds to return to in memeory when a branch occurs
+SP or stack pointer is used to store the bottom of the stack
+
+
+Segment registers
+
+Segement registers are used to split up sections of memory for different purposes.
+
+CS is used to store the code.
+DS used to store Data.
+SS used to store Stack. 
+ES used to store temporary data.
+
+
+Instruction Pointer IP register is used witht the Code segement register to keep track of the address of the current instruction.
+
+FLAGS register
+
+FLAGS stores infomation about the previous instruction's result
+Zero flag or Z is 1 when the result was zero 
+
+IN 32 BIT ALL REGISTERS EXCEPT THE SEGEMENT REGISTERS CAN BE EXTENDED TO 32 BITS
+
+
+
+
+DIRECTIVES
+
+"An artifact of the assembler not the CPU." Not translated into machine code. They can define:
+constants
+memeory to store data
+group memory into segements
+include some source code if a condition is met
+include other files
+
+The directive %define defines a "constant" or rather just gives a name to a set peice of data before runtime that can be called instead of writing the value
+
+
+The directive dX where X can be swapped for a letter to determine a tyope to store it as
+db allocates a byte 
+dw allocates a word (16bits)
+dd allocates a double word (32 bits)
+dq allocates a quad word (64 bits)
+dt allocates ten bytes
+
+Labels should be applyed to these sets of memory when allocated as they can be easily called later on.
+An example would be:
+
+
+Label   directive  value
+L1          db         0 
+This creates a byte labelled L1 with a value of zero
+
+Certain values can be added to the data section to change its format for example
+
+
+Binary Format
+Label   directive  value
+L1          db         0b
+
+initialises a byte with the value of 0 in binary
+
+
+Hex Format
+Label   directive  value
+L1          db         0h
+
+initialises a byte with the value of 0 in hex
+
+
+Decimal Format
+Label   directive  value
+L1          db         0o
+
+initialises a byte with the value of 0 in Decimal
+
+
+ASCII Format
+Label   directive  value
+L1          db         "0"
+
+initialises a byte with the ASCII value for 0
+
+
+STRINGS
+
+Label   directive  value
+L1          db      "word"
+
+Defines a word
+
+OUTPUTTING A STRINGS
+.segement data
+    prompt db 'word',0
+
+.segment .text
+
+"
+"
+"
+
+mov  eax,prompt ; Moves the address of the prompt string into the EAX
+call print_string ; prints the value at the address stored in the EAX 
+
+"
+"
+"
+
+INPUTS
+
+in order to store data in runtime we must use RES X where the X can be swapped for the same values as DX
+
+
+ARRAYS
+
+a1  dd 1,2,3,4,5,6,7,8,9,10
+defines an array of 10 double words with values 1-10
+
+a2 dw 0,0,0,0,0,0
+defines an array of 6 words all with the values of 0
+
+The following does the same
+
+a2 10 dw 0 

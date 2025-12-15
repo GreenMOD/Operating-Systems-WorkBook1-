@@ -1,0 +1,13 @@
+nasm -f elf .\wb?task?\name.asm -o .\wb?task?\name.o
+
+nasm -f elf asm_io.asm -o asm_io.o
+
+
+gcc -m32 -c driver.c -o driver.o
+
+
+gcc -m32 driver.o .\wb?task?\name.o asm_io.o -o nameOfOutputfile
+
+
+
+nasm -f elf .\wb1task2-2\task2-2.asm -o .\wb1task2-2\task2-2.o
